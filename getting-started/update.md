@@ -51,6 +51,18 @@ Please backup your database, `.env` file, `public/asset` and `storage/app` folde
    php artisan queue:restart
    ```
 
+## Deploying with git
+
+If you deploy from a git repository (Forge, Ploi, ViteVPS or your own script), update through the repository:
+
+1. Download the new version and copy its files over your repository folder.
+2. Commit and push.
+3. Deploy. Your deployment script runs `composer install`, builds the front end and runs the migrations.
+
+::: warning Don't use the one-click update with git deploys
+**Check for Updates** and **Automatic Update** change the files on the server only. The next deploy brings back the old code from your repository, while the database stays on the newer version. Keep **Automatic Update** off.
+:::
+
 ::: info Didn't understand any step?
 If you need further assistance, please validate your purchase code at [support portal](https://tecdiary.com/support) and ask question there.
 :::

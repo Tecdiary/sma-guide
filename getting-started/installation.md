@@ -5,46 +5,27 @@ outline: deep
 
 # Installation steps
 
-## Please start installation by following these steps
+Check the [Installation Requirements](/getting-started/#installation-requirements) first. There are step-by-step guides for [cPanel](/getting-started/installation-cpanel), [Forge/Ploi](/getting-started/installation-forge-ploi) and [ViteVPS](/getting-started/installation-vitevps) too.
 
 ::: info Using Git?
-When deploying via `git`, be aware that the `vendor` and `public/assets` directories are excluded from version control. As a result, you must install dependencies with `composer install` and build the application using `pnpm i && pnpm build` as part of the deployment process.
+`vendor` and `public/assets` are not in version control, so install the dependencies with `composer install` and build the app with `pnpm i && pnpm build` on every deploy. Uploads are saved in `public/asset`: keep that folder between deploys. Read [Deploying with git](/getting-started/update#deploying-with-git) before you update.
 :::
 
-1. Please upload **_all the files & folders_** to your server.
+## 1. Upload the files
 
-2. You can access the installer by adding `/install` at the end of your domain.
+Upload **_all the files & folders_** to your server.
 
-   ::: info `install` is not a **_folder_** but route.
-   :::
+::: tip Root path
+Set the root path of your domain or subdomain to the `public` folder. For a subfolder, send all traffic to its `public` folder, and don't allow web access to the folder that holds the uploaded files.
+:::
 
-   ::: tip Root path
-   Please set the root path of domain/subdomain to `public` folder in your uploaded files and for
-   subfolder, you need to redirect all traffic to `public` folder and don’t allow web access to the folder in which you have uploaded files.
-   :::
+## 2. Create the database
 
-   ```sh
-   # Installer URL
-   https://yourdomain.com/install
-   https://yourdomain.com/subfolder/install
-   https://subdomain.yourdomain.com/install
-   ```
+Create a MySQL or MariaDB database and a user, then give the user all privileges on the database.
 
-3. Please prepare these details (_installation step 1_)
+## 3. Run the installer
 
-4. Installer checks for php extensions required along with write-able directories.
-   ::: danger If it shows any errors, please fix them by installing/enabling the extension or setting the correct permission on directories then try again.
-   :::
-
-5. Please provide the details of your purchase, database, and user account (_installation step 3_).
-   ::: info For purchase verification, the username is Envato username that you use to login to codecanyon.net and themeforest.net The purchase code is in your license file, please download the license to get purchase code.
-   :::
-   ::: danger If you get server error, please check the Laravel logs in the `storage/logs/` folder and if you don't understand the error, please ask question at support portal with error details.
-
-   _Please don't share any private data in questions, if you need to share any private data then you should ask question then add private reply with confidential information._
-   :::
-
-6. Complete the installation by pressing the **_Finalize_** button.
+<!--@include: ./parts/installer-steps.md-->
 
 ::: info Didn't understand any step?
 If you need further assistance, please validate your purchase code at [support portal](https://tecdiary.com/support) and ask question there.
@@ -56,10 +37,7 @@ We offer installation service for $20.00, you can [Open Ticket](https://tecdiary
 
 ## After Installation
 
-Please add the following and start using the beta version
-
-1. Account
-2. Store
-3. Taxes
-4. Settings (app, mail, payment, scale barcode)
-5. Brands, Categories, Units and Products
+1. Set up the [cron job and queue worker](/guide/settings#cron-job-and-queue-worker). Recurring transactions, alerts, emails, imports and integrations need them.
+2. Add your account, store and taxes.
+3. Check the settings: app, mail, payment and scale barcode.
+4. Add brands, categories, units and products.

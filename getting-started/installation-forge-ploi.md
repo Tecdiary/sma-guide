@@ -1,24 +1,24 @@
 ---
-title: Installation Guide for Forge, Ploi & cloudways
+title: Installation Guide for Forge & Ploi
 outline: deep
 ---
 
-# Installation on VPS using Laravel Forge
+# Installation on a VPS using Laravel Forge or Ploi
 
-There are quite many services available to manage Servers (VPSs) like, Laravel Forge, **_[Ploi.io](https://ploi.io/register?referrer=zSYvfFWKC1md6sOD1QD4)_**, Cloudways and RunCloud etc.
+Server management services like Laravel Forge and **_[Ploi.io](https://ploi.io/register?referrer=zSYvfFWKC1md6sOD1QD4)_** set up and manage your VPS for you. The examples below use Forge. Ploi, Cloudways and RunCloud have the same steps under similar names. Prefer a desktop app with no monthly fee? See [ViteVPS](/getting-started/installation-vitevps).
 
 ## Add Site
 
 ![Forge Site](/forge-site.png)
 
-Please add site to your server then link git repo or upload the files manually.
+Add a site to your server, then link a git repository or upload the files manually. If you use git, keep the repository **private**.
 
 ::: info Using Git?
-When deploying via `git`, be aware that the `vendor` and `public/assets` directories are excluded from version control. As a result, you must install dependencies with `composer install` and build the application using `pnpm i && pnpm build` as part of the deployment process.
+`vendor` and `public/assets` are not in version control, so the deployment script installs the dependencies with `composer install` and builds the app with `pnpm`. Make sure pnpm is installed on the server.
 :::
 
 ::: warning Git repo error
-If you get error while installing git repo, please disable the composer install command then try again.
+If you get an error while installing the git repo, please disable the composer install command then try again.
 :::
 
 ::: details VPS for this app only?
@@ -27,62 +27,91 @@ If you only want to use your VPS for this application then we can help you manag
 
 ### Deployment Script
 
-All server management solution has option for deployment script, here is Laravel Forge example code.
+Every server management service has a deployment script. Here is the Laravel Forge version:
 
 ```sh
-cd /home/forge/sma4.tec.sh
+cd /home/forge/yourdomain.com
 
-# Using git repo,
-# if not, manually upload latest files and remove line bellow
+# Using a git repository? If you upload the files manually, remove the line below
 git pull origin $FORGE_SITE_BRANCH
 
-# Install dependencies and build app
-pnpm i
-pnpm run build
-
 # Install packages
-$FORGE_COMPOSER install --no-interaction --prefer-dist --optimize-autoloader
+$FORGE_COMPOSER install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+# Build the front end
+pnpm install --frozen-lockfile
+pnpm run build
 
 # Prevent concurrent php-fpm reloads...
 touch /tmp/fpmlock 2>/dev/null || true
 ( flock -w 10 9 || exit 1
     echo 'Reloading PHP FPM...'; sudo -S service $FORGE_PHP_FPM reload ) 9</tmp/fpmlock
 
-# Rum migration and optimize:clear commands
 if [ -f artisan ]; then
-    $FORGE_PHP artisan migrate --force
-    $FORGE_PHP artisan optimize:clear
+    $FORGE_PHP artisan storage:link --force
+
+    # Migrate and cache only after the web installer has finished
+    if grep -q '^APP_INSTALLED=true' .env; then
+        $FORGE_PHP artisan migrate --force
+        $FORGE_PHP artisan optimize
+    fi
+
+    $FORGE_PHP artisan queue:restart
 fi
 
-# Inertia SSR reload when you enable it from site application
+# Restart Inertia SSR, if you enabled it for the site
 $FORGE_PHP artisan inertia:stop-ssr
 
 echo "Deployed!"
 ```
 
-For zero-downtime deployments
+::: info Why wait for the installer?
+The installer creates the database tables and then sets `APP_INSTALLED=true`. Running migrations or caching the configuration before that breaks the installation. After the installer finishes, deploy once more.
+:::
+
+::: tip Changed the environment?
+The deploy script caches the configuration, so changes to `.env` only apply after the next deploy (or `php artisan optimize`).
+:::
+
+### Zero-downtime deployments
+
+Each zero-downtime deploy creates a new release folder. Forge keeps `storage` and `.env` between releases, but uploads (product images, logos) are saved in `public/asset`, which would start empty in every release. The script below keeps them in `storage/asset` and links `public/asset` to it:
 
 ```sh
 $CREATE_RELEASE()
 
 cd $FORGE_RELEASE_DIRECTORY
 
-$FORGE_COMPOSER install --no-interaction --prefer-dist --optimize-autoloader
-$FORGE_PHP artisan storage:link
-$FORGE_PHP artisan migrate --force
-$FORGE_PHP artisan optimize:clear
-$FORGE_PHP artisan queue:restart
+# Keep uploads between releases
+mkdir -p storage/asset
+rm -rf public/asset
+ln -sfn ../storage/asset public/asset
 
-pnpm install --frozen-lockfile || pnpm install && pnpm build
+$FORGE_COMPOSER install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+$FORGE_PHP artisan storage:link --force
+
+pnpm install --frozen-lockfile
+pnpm run build
+
+if grep -q '^APP_INSTALLED=true' .env; then
+    $FORGE_PHP artisan migrate --force
+    $FORGE_PHP artisan optimize
+fi
 
 $ACTIVATE_RELEASE()
 
 $RESTART_QUEUES()
 ```
 
-### Queue and SSL
+::: warning Already deployed with zero downtime?
+Before you deploy with this script for the first time, copy the images from the live release's `public/asset` folder into the shared `storage/asset` folder, so they aren't lost.
+:::
 
-You should install and enable SSL (almost all offer free SSL with LetsEncrypt) for you site and add Queue worker for redis (remember to update `QUEUE_CONNECTION=redis` in Site Environment/.env)
+### SSL, queue and scheduler
+
+1. Install SSL for your site. Almost every service offers free Let's Encrypt certificates. Install over `https://`, because the installer saves the address you use as the app URL.
+2. Add a **queue worker** for the site, with `--tries=3` and `--timeout=90`. With Redis, set `QUEUE_CONNECTION=redis` in the site's environment (`.env`) and use the `redis` connection for the worker.
+3. Add the Laravel **scheduler**, running `schedule:run` every minute. In Forge it is on the site's **Scheduler** page; in Ploi, add a cron job. See [Cron job and queue worker](/guide/settings#cron-job-and-queue-worker).
 
 ## Create Database
 
@@ -90,36 +119,13 @@ Please create database and user then assign all privileges to the user on the da
 
 ![Forge Server Database](/forge-server-database.png)
 
-## Access installer in browser
+## Run the installer
 
-1. You can access the installer by adding `/install` at the end of your domain.
+<!--@include: ./parts/installer-steps.md-->
 
-   ::: info `install` is not a **_folder_** but route.
-   :::
+## Updating
 
-   ```sh
-   # Installer URL
-   https://yourdomain.com/install
-   ```
-
-   ::: warning If you can't access the installer then please check error logs in the `storage/logs/` folder.
-
-   _If SSL enabled and not configured correctly that could result in redirect error too._
-   :::
-
-2. Get your license file as purchase verification, we already have database details (_installation step 1_)
-3. Installer checks for php extensions required along with write-able directories.
-   ::: danger If it shows any errors, please fix them by installing/enabling the extension or setting the correct permission on directories then try again.
-   :::
-4. Please provide the details of your purchase, database, and user account (_installation step 3_).
-   ::: info For purchase verification, the username is Envato username that you use to login to codecanyon.net and themeforest.net The purchase code is in your license file, please download the license to get purchase code.
-   :::
-   ::: danger If you get server error, please check the Laravel logs in the `storage/logs/` folder and if you don't understand the error, please ask question at support portal with error details.
-
-   _Please don't share any private data in questions, if you need to share any private data then you should ask question then add private reply with confidential information._
-   :::
-
-5. Complete the installation by pressing the **_Finalize_** button.
+If you deploy from git, update the code in your repository and deploy. Don't use **Check for Updates** or **Automatic Update** in the app. See [Deploying with git](/getting-started/update#deploying-with-git).
 
 ::: info Didn't understand any step?
 If you need further assistance, please validate your purchase code at [support portal](https://tecdiary.com/support) and ask question there.

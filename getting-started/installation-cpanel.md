@@ -5,132 +5,120 @@ outline: deep
 
 # Installation on cPanel
 
-Please follow the following steps
+Please follow these steps. The examples use `cpaneluser` for your cPanel username and `sma` for the folder that holds the app's files. Change both to your own.
 
-### Where we want it
+## 1. Choose PHP 8.4
 
-1. Main Domain `https://yourdomain.com`
-   ::: warning Disable access to subfolder
-   **_please make sure that no one can access `/public_html` from your main domain, only `/public_html/public` should be accessible._**
+1. In cPanel, open **MultiPHP Manager**, select your domain and set **PHP 8.4** or newer.
+2. If your host has **Select PHP Version** (CloudLinux), select PHP 8.4 there too, and turn on these extensions: `curl`, `mbstring`, `openssl`, `pdo_mysql`, `tokenizer`, `xml`, `zip`, `ctype` and `json`.
 
-   **You can do this by editing your web server config or use the symbolic link.**
+## 2. Decide where the app lives
 
-   For symbolic link, delete the `public_html` folder and upload file to some other folder. Connect via SSH or access cPanel Terminal to create symbolic link
+Upload the files to a folder **outside** `public_html`, for example `/home/cpaneluser/sma`. Only its `public` folder may be reachable from the web. Pick one of these:
 
-   ```sh
-   cd /home/cpaneluser
-   ln -s /home/cpaneluser/uploadedfile/public /home/cpaneluser/public_html
-   ```
+### Main domain `https://yourdomain.com`
 
-   This command creates a symbolic link named public_html that points to your Laravel project's public directory.
-   :::
+Replace `public_html` with a symbolic link to the app's `public` folder. Connect with SSH or open cPanel **Terminal**:
 
-2. Subdirectory/Subfolder `https://yourdomain.com/subfolder`
-   ::: warning Disable access to subfolder
-   **_please make sure that no one can access `/subfolder` from your main domain, only `/subfolder/public` should be accessible._**
-
-   **You can do this by editing your web server config or use the symbolic link.**
-
-   For symbolic link, delete the `public_html` folder and upload file to some other folder. Connect via SSH or access cPanel Terminal to create symbolic link
-
-   ```sh
-   cd /home/cpaneluser/subfolder
-   ln -s /home/cpaneluser/uploadedfile/public /home/cpaneluser/public_html/subfolder
-   ```
-
-   This command creates a symbolic link named public_html that points to your Laravel project's public directory.
-   :::
-
-3. Subdomain `https://subdomain.yourdomain.com`
-   ::: warning Root Path
-   Please set the subdomain root path to `public` folder like, `/home/cpaneluser/sma4.tec.sh/public` => **_Good_** nothing to worry
-
-   OR
-
-   `/home/cpaneluser/public_html/sma4.tec.sh/public` => **_please make sure that no one can access `http://yourdomain.com/sma4.tec.sh/`_**
-   :::
-
-#### No SSH or Terminal?
-
-**_For creating symbolic link for public_html and subfolder installation_**
-
-If you don't have access to SSH or Terminal then you can create Symbolic Link via PHP Script:
-
-- Create a new PHP file (e.g., createsymlink.php) in your uploaded folder.
-- Add the following code to the file:
-
-```php
-<?php
-$targetFolder = '/home/cpaneluser/uploadedfile/public';
-$linkFolder = '/home/cpaneluser/public_html';
-
-if (file_exists($linkFolder)) {
-    unlink($linkFolder); // Remove existing public_html if it's a file or empty directory
-}
-
-if (symlink($targetFolder, $linkFolder)) {
-    echo 'Symbolic link created successfully.';
-} else {
-    echo 'Error while creating symbolic link.';
-}
-?>
+```sh
+cd /home/cpaneluser
+mv public_html public_html_old
+ln -s /home/cpaneluser/sma/public /home/cpaneluser/public_html
 ```
 
-### Upload Files
+The first command keeps your old `public_html` as `public_html_old`. Delete it once the app works.
 
-1. Login to your cPanel and click **_File Manager_**
-   ![File Manager](/1-file-manager.png)
-2. Select `public_html` folder and click **_Upload_**
-3. Select the SMA download file and click **_Select File_**
-   ![Upload File](/2-upload-file.png)
-4. Once uploaded, go pack to `public_html` folder
-5. Right click on uploaded zip and **_Extract_**
-6. If it's extracted in the folder then go to that folder
-7. Select all files and **_Move_** to `public_html`
-   ![Public Html folder](/3-public_html-folder.png)
+### Subfolder `https://yourdomain.com/subfolder`
 
-### Create Database and User
+Create a symbolic link named `subfolder` inside `public_html` that points to the app's `public` folder. The `subfolder` folder must not exist yet:
 
-1. From the cPanel Home and click **_MySQL Database_** in Databases section
-   ![Databases](/4-mysql-db.png)
-2. Add new database
-3. Add new user and note the password
-4. Add user to database -> Select database and users and click **_Add_**
-5. Verify the database and user then select **_All Privileges_** and click **_Make Changes_**
-   ![Database Privileges](/4-db-privileges.png)
+```sh
+ln -s /home/cpaneluser/sma/public /home/cpaneluser/public_html/subfolder
+```
 
-### Access installer in browser
+### Subdomain `https://subdomain.yourdomain.com`
 
-1. You can access the installer by adding `/install` at the end of your domain.
+When you create the subdomain in cPanel, set its **Document Root** to `/home/cpaneluser/sma/public`. No symbolic link is needed.
 
-   ::: info `install` is not a **_folder_** but route.
-   :::
+::: warning Don't put the app inside `public_html`
+If the subdomain's root is something like `/home/cpaneluser/public_html/sma/public`, anyone can open `https://yourdomain.com/sma/` and read files such as `.env`. Keep the app outside `public_html`.
+:::
 
-   ```sh
-   # Installer URL
-   Domain: https://yourdomain.com/install
-   Subfolder: https://yourdomain.com/subfolder/install
-   Subdomain: https://subdomain.yourdomain.com/install
+### No SSH or Terminal?
+
+You can create the symbolic link with a PHP script instead.
+
+1. Create a file such as `createsymlink.php` in a folder you can open in the browser (for example, `public_html` for the subfolder setup).
+2. Add this code and change the two paths:
+
+   ```php
+   <?php
+   $targetFolder = '/home/cpaneluser/sma/public';
+   $linkFolder = '/home/cpaneluser/public_html'; // or /home/cpaneluser/public_html/subfolder
+
+   if (is_link($linkFolder)) {
+       unlink($linkFolder);
+   } elseif (file_exists($linkFolder)) {
+       rename($linkFolder, $linkFolder . '_old'); // keep the old folder
+   }
+
+   echo symlink($targetFolder, $linkFolder)
+       ? 'Symbolic link created successfully.'
+       : 'Error while creating symbolic link.';
    ```
 
-   ::: warning If you can't access the installer then there is something wrong with path or there are some error causing this. Please double check the upload. If that is okay then check the if there is any error logged in the `storage/logs/` folder.
+3. Open the file in your browser once, then delete it.
 
-   _If SSL enabled and not configured correctly that could result in redirect error too._
-   :::
+For the main domain, the script replaces `public_html`, so put it in another folder you can reach, such as a subdomain's folder.
 
-2. Get your license file as purchase verification, we already have database details (_installation step 1_)
-3. Installer checks for php extensions required along with write-able directories.
-   ::: danger If it shows any errors, please fix them by installing/enabling the extension or setting the correct permission on directories then try again.
-   :::
-4. Please provide the details of your purchase, database, and user account (_installation step 3_).
-   ::: info For purchase verification, the username is Envato username that you use to login to codecanyon.net and themeforest.net The purchase code is in your license file, please download the license to get purchase code.
-   :::
-   ::: danger If you get server error, please check the Laravel logs in the `storage/logs/` folder and if you don't understand the error, please ask question at support portal with error details.
+## 3. Upload the files
 
-   _Please don't share any private data in questions, if you need to share any private data then you should ask question then add private reply with confidential information._
-   :::
+1. Log in to cPanel and click **_File Manager_**
+   ![File Manager](/1-file-manager.png)
+2. Create the app's folder (for example `sma` in your home folder), open it and click **_Upload_**
+3. Select the SMA download file and click **_Select File_**
+   ![Upload File](/2-upload-file.png)
+4. Once uploaded, go back to the folder
+5. Right click on the uploaded zip and **_Extract_**
+6. If it was extracted into another folder, open that folder
+7. Select all files and **_Move_** them to the app's folder
+   ![Public Html folder](/3-public_html-folder.png)
 
-5. Complete the installation by pressing the **_Finalize_** button.
+::: tip Hidden files
+Click **Settings** in File Manager and tick **Show Hidden Files (dotfiles)**, so files like `.env.example` and `.htaccess` are moved too.
+:::
+
+## 4. Create the database and user
+
+1. From the cPanel Home, click **_MySQL Database_** in the Databases section
+   ![Databases](/4-mysql-db.png)
+2. Add a new database
+3. Add a new user and note the password
+4. Add the user to the database: select the database and the user and click **_Add_**
+5. Check the database and user, then select **_All Privileges_** and click **_Make Changes_**
+   ![Database Privileges](/4-db-privileges.png)
+
+## 5. Run the installer
+
+<!--@include: ./parts/installer-steps.md-->
+
+## 6. Cron job and queue
+
+1. In cPanel, open **Cron Jobs** and add a job that runs **once per minute** (`* * * * *`):
+
+   ```sh
+   cd /home/cpaneluser/sma && /usr/local/bin/php artisan schedule:run >> /dev/null 2>&1
+   ```
+
+   The PHP path depends on your host. With MultiPHP it is often `/opt/cpanel/ea-php84/root/usr/bin/php`. Ask your host if you're not sure.
+
+2. By default, queued work runs straight away during the request (`QUEUE_CONNECTION=sync` in `.env`). That works, but imports, PDFs and emails make the page wait. To run them in the background, set `QUEUE_CONNECTION=database` in `.env` and add a second cron job that runs once per minute:
+
+   ```sh
+   cd /home/cpaneluser/sma && /usr/local/bin/php artisan queue:work --stop-when-empty --tries=3 --timeout=50 >> /dev/null 2>&1
+   ```
+
+See [Cron job and queue worker](/guide/settings#cron-job-and-queue-worker) for more.
 
 ::: info Didn't understand any step?
 If you need further assistance, please validate your purchase code at [support portal](https://tecdiary.com/support) and ask question there.

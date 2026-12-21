@@ -5,6 +5,7 @@ export default defineConfig({
   title: "SMA Guide",
   base: "/sma-guide/",
   description: "Documentation for Stock Manager Advance",
+  srcExclude: ["**/parts/**"],
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     logo: "/icon.svg",
@@ -39,6 +40,10 @@ export default defineConfig({
               {
                 text: "Forge/Ploi Installation",
                 link: "/getting-started/installation-forge-ploi",
+              },
+              {
+                text: "ViteVPS Installation",
+                link: "/getting-started/installation-vitevps",
               },
             ],
           },

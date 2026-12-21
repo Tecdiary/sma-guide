@@ -45,11 +45,7 @@ Version 4 requires PHP 8.4 or newer.
 
 ### Database
 
-Any of the following database servers (with JSON support):
-
-- MySQL 8+ or MariaDB 10.5+
-- PostgreSQL 14+
-- SQLite 3.35+ (fine for a single small shop or for testing)
+MySQL 8+ or MariaDB 10.5+. The installer works with MySQL and MariaDB only.
 
 ### Queue worker and cron job
 
@@ -70,5 +66,6 @@ _\* The above links are affiliate links with offers from the providers._
 
 ## Things to get ready before installation
 
-1. **Purchase Verification**: Download license and save your purchase code
+1. **Purchase Verification**: your Tecdiary.com email or username, and your license key (purchase code)
 2. **Database Server Details**: Create database along with user and assign all the privileges to user for the database
+3. **Mail Server Details**: SMTP host, port, username, password and encryption, or the SendMail path
