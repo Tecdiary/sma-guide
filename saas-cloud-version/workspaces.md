@@ -44,6 +44,14 @@ Customers manage their plan on your main domain, from the user menu.
 
 Subscriptions bought in the iOS app are changed and cancelled in the App Store.
 
+## Pay for a trial started in an app
+
+A free trial started in the desktop app has no payment card. To keep the workspace, the customer signs in on your main site, opens **Subscriptions** and clicks **Choose a plan**. The workspace, its data and its address stay the same.
+
+- Billing starts right away, even if there are free days left.
+- With Stripe, the customer needs a payment card under **Billing** first. Paddle asks for it at checkout.
+- After the trial ends, the workspace closes. The customer can still choose a plan for **14 days**, which opens it again.
+
 ## Cancel or delete
 
 | Action                           | What happens                                                                                                                 |

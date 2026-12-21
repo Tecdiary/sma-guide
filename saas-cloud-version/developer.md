@@ -144,7 +144,7 @@ All models in this module are platform data and are listed as central in the mod
 
 ## Controllers
 
-- `SubscriptionController` / `PaddleController`: `store()`, `cancel()`, `resume()`, `update()`, `upgrade()`, `eraseData()`
+- `SubscriptionController` / `PaddleController`: `store()`, `cancel()`, `resume()`, `update()`, `upgrade()`, `startPlan()`, `eraseData()`
 - `SubdomainController`: subdomain availability check
 - `ContactController`: contact form (throttled to 4 per minute)
 - `NewsletterController`: signed confirm/unsubscribe
@@ -240,6 +240,7 @@ Scheduled application commands are run through `tenant:run` so each tenant is pr
 The gateway is a setting (**Site Settings → Payment Settings**), not a code change. `BillableAdapter` uses both Cashier for Stripe and Cashier for Paddle, and calls the one that is selected. Stripe is the default. See [Payment gateway](/saas-cloud-version/installation#payment-gateway) for the setup.
 
 - **Stripe**: `SubscriptionController` creates the subscription and the workspace. Free trial days are set on the subscription. When Stripe sends `customer.subscription.deleted`, `StripeWebhookHandled` closes the workspace.
+- **API trials**: `startPlan()` moves a trial workspace to a paid subscription through `TrialConversion`. Stripe converts it in the request, Paddle when `subscription.created` arrives with `trial_subscription_id`.
 - **Paddle**: the workspace is created by `SubscriptionWebhookHandled` when Paddle sends `subscription.created`. Paddle keeps trials on the price, so a plan with free trial days also gets trial prices (`monthly_paddle_trial_id`, `yearly_paddle_trial_id`). `paddle_environment` records whether a plan's ids are from sandbox or live.
 - **Apple App Store**: renewals, plan changes, expiry, refunds and revocations arrive as App Store Server Notifications V2 and update the matching `SaasSubscription`.
 
