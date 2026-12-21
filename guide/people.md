@@ -5,7 +5,7 @@ outline: deep
 
 # People
 
-People menu is for the customers, suppliers and users along with related features like customer group, price groups and user roles.
+People menu is for the customers, suppliers and users along with related features like customer group and user roles.
 
 ## Customers
 
@@ -32,12 +32,6 @@ Customers and suppliers can be given a login to the admin area, where they only 
 ### Customer Groups
 
 The percentage in the customer groups are the addition/subtraction in the product price for that group. If you have set 10 percentage for customer group, then each customer of the group will have (10%) higher price automatically calculated on sales. If you set it to -10 percent, then the products price will be (10%) lower than normal price.
-
-### Price Groups
-
-The price group can be assigned to customer and then all the sales will use that price group for the customer. This feature will help you set the different prices for customers.
-
-Please be informed that the customer group percentage will be applied to the prices from price group too. Means that whatever customer price is the customer group percentage will be applied at the end.
 
 ## Suppliers
 

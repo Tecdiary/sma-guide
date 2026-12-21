@@ -50,10 +50,10 @@ By default uploads are stored on your server. Choose **S3 or compatible** to sto
 
 You need two buckets:
 
-| Bucket  | Holds                                                                                    | Access                                                      |
-| ------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Public  | Product, category and brand photos, logos and shop images                                | Must be publicly readable; set a custom domain/CDN if you have one |
-| Private | Attachments, signatures, payslips, imports and other private files                       | Private; files are served through the app                   |
+| Bucket  | Holds                                                              | Access                                                             |
+| ------- | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| Public  | Product, category and brand photos, logos and shop images          | Must be publicly readable; set a custom domain/CDN if you have one |
+| Private | Attachments, signatures, payslips, imports and other private files | Private; files are served through the app                          |
 
 Use **Test both buckets** before saving. Files uploaded before the switch stay on your server and keep working. To copy them to the buckets, run:
 
@@ -90,7 +90,7 @@ Clock in/out, kiosk and payroll settings are under **HR & Payroll → Settings**
 
 ## Stores
 
-SMA can manage multiple stores and tracks the quantity for each one. Each store can have its own account, price group, address, logo, receipt header/footer and coordinates (use **Use current location** to fill them in). Coordinates are needed if staff must clock in within a set distance of the store.
+SMA can manage multiple stores and tracks the quantity for each one. Each store can have its own account, address, logo, receipt header/footer and coordinates (use **Use current location** to fill them in). Coordinates are needed if staff must clock in within a set distance of the store.
 
 When you have more than one store and no store is selected, the app asks you to pick one before opening an add form. Lists and reports then show the total for all stores.
 

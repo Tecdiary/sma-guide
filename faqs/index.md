@@ -141,7 +141,7 @@ Please check the overselling option in system settings, that would be enabled. Y
 
 ### Why the products price is different on sales page?
 
-Please check the customer group (for customer) and price group (for store).
+Please check the customer group (for customer) and product price for the selected store.
 
 ### What is the difference between inclusive and exclusive tax on add product page?
 
