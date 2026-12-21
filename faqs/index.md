@@ -253,30 +253,32 @@ You can visit Users page under People menu and then delete the user. If the user
 
 ### What payment gateways are available in SMA?
 
-Payment options available for customers to choose from are as following:
+Configure them under **Settings → Payment Settings**. See [Payments](/guide/payments) for setup details.
 
-1. Paypal
-2. Card (Stripe)
-3. Cash on Delivery
-4. Balance (if user has account balance)
-5. Others (transfer or bank-in to offline account)
+- **Card gateways (shop checkout, bookings and online invoices):** Stripe, Authorize.net, Razorpay, PayU India, Paystack, Flutterwave and iPOSpays (online)
+- **PayPal** (with sandbox mode for testing)
+- **M-Pesa (Kenya):** STK push (PIN prompt on the customer's phone), paybill/till (C2B) payments, refunds and payouts
+- **Pay by Bank** through Plaid (US)
+- **Offline methods:** Cash on Delivery, bank transfer and any payment account marked _Show this in offline payments_. Each can be enabled or disabled.
 
 ### What payment gateways are available in POS Module for SMA?
 
-To process the credit/debit card, you manually charge using your terminal and then select Card Terminal as payment method.
-
-We will add Stripe Terminal option in the future updates.
+- **Stripe Terminal**: smart readers like WisePOS E and S700, controlled from the POS
+- **iPOS Terminal**: Dejavoo terminals boarded with iPOSpays, including tips and card-present refunds
+- **Dejavoo Terminal**: Dejavoo terminals on any other processor
+- **M-Pesa** PIN prompt
+- Cash, card terminal (charged manually), gift card, cheque and your own static payment methods
 
 ### Can I have recurring sales or subscription?
 
-No, currently there is no such feature available yet but we will add the recurring sales option in future updates.
+Yes. **Recurring Transactions** (under the Sales menu) repeat sales, purchases, expenses and incomes on a schedule, and notify you when each one is created. See [Recurring Transactions](/guide/sales-purchases#recurring-transactions).
 
 ### Will you be adding more payment gateways?
 
-Yes, we will be exploring the new gateways. You can request feature if you want to request any gateway.
+Yes, more gateways are added regularly. You can request a gateway at the [support portal](https://tecdiary.com/support).
 
 ### How the balance payment type works?
 
-Please visit the **_Customers_** under People menu to check the due amount and add payment to any customer.
+Please visit the **_Customers_** under People menu to check the due amount and add payment to any customer. Payments are allocated to the customer's oldest unpaid sales first, and any extra amount stays on the customer's balance.
 
-On shop sales, user can select the **_Balance_** in payment method and system will automatically deduct the sale amount from customer's balance amount.
+Balance payments are no longer offered at shop checkout. Use gift cards or customer payments instead.

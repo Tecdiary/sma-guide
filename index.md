@@ -25,9 +25,11 @@ hero:
 
 features:
   - title: Business Manager
-    details: SMA is a powerful business management software that combines Point of Sale (POS), Stock Management, Inventory Management, CRM, and E-Commerce Store features into one seamless web application.
+    details: SMA is a powerful business management software that combines Point of Sale (POS), Stock Management, Inventory Management, CRM, Accounting, HR & Payroll and E-Commerce Store features into one seamless web application.
   - title: Point of Sale Module
-    details: Simple and easy to use design with registers, virtual keyboard, hold/suspend sales and display customer screen option. Quick Cash buttons and Accept payment with PayPal Pro, Stripe and Authrise.net
+    details: Modern and simple designs with registers, offline mode, lock screen with quick user switching, hold orders, customer screen, rounding, Stripe Terminal, iPOS/Dejavoo terminals, M-Pesa and restaurant features (tables, QR ordering and reservations).
   - title: Shop (eCommerce) Module
-    details: Simple & Responsive Shop Design with light and dark modes & easy settings along with pages, coupons, shipping methods to manage shop, private shop option to disable cart to use it as catalog.
+    details: Selectable themes and home page builder, pay first checkout, card, PayPal, M-Pesa and offline payments, live shipping rates, online bookings and SEO/AI search ready pages.
+  - title: Integrations
+    details: QuickBooks Online, WooCommerce, EasyPost and Shippo shipping, Plaid bank feeds, e-invoicing (MyInvois, ZATCA, Costa Rica, Dominican Republic), REST API and MCP server for AI assistants.
 ---

@@ -17,6 +17,14 @@ If the customer is not company, system will use the name as company as by defaul
 
 The inputs for customer in other modules are autocomplete/combobox, you can type in search filed to get the suggestions and select any suggestion available in database for customers. You can add customer by clicking the Add Customer. The interface is quite easy to understand.
 
+### Addresses and statements
+
+Customers can have several addresses (for shipping and billing). The customer view shows their statement with sales, payments, returns and booking/repair invoices, and their balance. Payments added from the customer are allocated to their oldest unpaid sales first, and any extra stays as credit. See [How payments are allocated](/guide/sales-purchases#how-payments-are-allocated).
+
+### Customer and supplier logins
+
+Customers and suppliers can be given a login to the admin area, where they only see their own sales, quotations, payments or purchases.
+
 ![Dashboard](/screenshots/customers.png)
 
 ![Dashboard](/screenshots/add-customer.png)
@@ -47,5 +55,22 @@ them roles as you need.
 Super Admin, Customer and Supplier roles are with fixed permissions. You can add roles and set permissions as need.
 
 The users added in customer/supplier modules will be saved in this table too.
+
+### Roles and permissions
+
+Each role has permissions per module (read, create, update, delete and extra actions such as email, import, export and approve). Other useful permissions:
+
+- **Read all records** / **Update all records**: without these, users only see (or edit) the sales, purchases, payments and orders they created or that are assigned to them.
+- **Perform bulk actions**: delete, restore and permanently delete several records at once.
+- **Easy login on POS lock screen**: lets the user sign in at the POS with a tile, PIN or badge. See [Lock screen](/guide/point-of-sale#lock-screen-and-switching-users).
+- **Show cost**, each report, statements, settings and shop management.
+
+### User options
+
+- **Stores**: the stores the user can work in.
+- **POS PIN** and **POS Badge**: for the POS lock screen.
+- **Two-factor authentication**: each user can turn it on from their profile.
+- **Impersonation**: when **Enable impersonation** is on in Settings, Super Admins can sign in as another user to check what they see.
+- **Delete account**: users can permanently delete their own account from their profile.
 
 ![Dashboard](/screenshots/add-user.png)

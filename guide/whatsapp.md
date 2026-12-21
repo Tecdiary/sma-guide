@@ -87,8 +87,8 @@ You now have everything the app needs:
 
 This is done from inside the app itself — no developer or server access needed:
 
-1. Log in as a Super Admin and go to **Settings → General**.
-2. Scroll to **Notification Settings → WhatsApp**.
+1. Log in as a Super Admin and go to **Settings → Notification Settings**.
+2. Scroll to the **WhatsApp** section.
 3. Turn on **Enable WhatsApp notifications**.
 4. Paste the **Access Token** (Step 3) and **Phone Number ID** (Step 2) into the fields that
    appear.
@@ -154,9 +154,11 @@ with:
 | `return_order_notification` | A return order is created                          | <code v-pre>Hello {{1}}! Here's an update: {{2}} Thank you for your business!</code>                                    |
 | `transfer_notification`     | A stock transfer is created                        | <code v-pre>Hello {{1}}! Here's an update: {{2}} Thank you for your business!</code>                                    |
 | `reservation_status`        | A table reservation is confirmed/cancelled         | <code v-pre>Hello! Here's an update on your reservation: {{1}} Reference: {{2}}. Scheduled for {{3}}. Thank you!</code> |
+| `booking_status`            | A service booking's status changes                 | <code v-pre>Hello! Here's an update on your booking: {{1}} Reference: {{2}}. Scheduled for {{3}}. Thank you!</code>     |
+| `sale_status_update`        | An order's fulfilment status changes               | <code v-pre>Hello! Your order {{1}} has an update: {{2}} Thank you for your business!</code>                            |
 
 The number and order of variables must match this table exactly (2 for every notification except
-`reservation_status`, which uses 3) — the app fills them in in order, but the static wording
+`reservation_status` and `booking_status`, which use 3) — the app fills them in in order, but the static wording
 around them is entirely defined by the template you register here, so feel free to adjust tone or
 phrasing as long as you keep the same variable count/order and don't reintroduce a variable at the
 start, end, or back-to-back with another.
@@ -199,6 +201,8 @@ message text. In the template editor, after filling in the body:
 | `return_order_notification` | View Return Order |
 | `transfer_notification`     | View Transfer     |
 | `reservation_status`        | View Reservation  |
+| `booking_status`            | View Booking      |
+| `sale_status_update`        | View Order        |
 
 Meta will ask for a sample value for the button's <code v-pre>{{1}}</code> too — anything realistic works, e.g.
 `sale/123?signature=abc123&expires=1700000000`. At send time the app fills this in automatically

@@ -6,10 +6,24 @@ outline: deep
 # Update Guide
 
 ::: danger Can't update v3 to v4
-We are sorry but the version 4 is not completable with version 3, so please install version 4 and import the products, customers, and update settings to use the new version.
+Version 4 can't be installed over version 3. Install version 4 fresh, then use **Settings → Import Data from SMA v3** to copy your products, customers, suppliers, sales, purchases and other records from the v3 database.
 :::
 
-## Update v4 to the latest release
+## One click update (recommended)
+
+From version 4.0.0-rc.8, go to **Settings → System Update** and click **Check for Updates**. Install each new version from the list. The site goes into maintenance mode while an update installs, then runs its migrations and clears the caches.
+
+::: warning Backup First!
+Make sure you have a recent backup of your database and files before updating.
+:::
+
+### Automatic updates
+
+On the same page, **Automatic Update** installs new versions on the days and at the time you choose. It is off by default. Pick a quiet time, and make sure the [cron job](/guide/settings#cron-job-and-queue-worker) runs every minute.
+
+## Manual update
+
+Use the manual steps if you are on a version older than 4.0.0-rc.8, or if the one click update can't write to your files.
 
 ::: warning Backup First!
 Please backup your database, `.env` file, `public/asset` and `storage/app` folders.
@@ -30,6 +44,12 @@ Please backup your database, `.env` file, `public/asset` and `storage/app` folde
    :::
 
 3. Restore the `.env`, `public/asset` and `storage/app` folders.
+
+4. Restart the queue worker so it loads the new code:
+
+   ```sh
+   php artisan queue:restart
+   ```
 
 ::: info Didn't understand any step?
 If you need further assistance, please validate your purchase code at [support portal](https://tecdiary.com/support) and ask question there.

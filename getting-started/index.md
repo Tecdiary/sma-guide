@@ -39,13 +39,21 @@ We don't offer email support, so please ask support questions at [support portal
 
 ## Installation Requirements
 
-### PHP 8.3+
+### PHP 8.4+
 
-Version 4 requires php8.3+
+Version 4 requires PHP 8.4 or newer.
 
-### MySQL 8+ or MariaDB 10.5+
+### Database
 
-Version 4 requires your database server with json support
+Any of the following database servers (with JSON support):
+
+- MySQL 8+ or MariaDB 10.5+
+- PostgreSQL 14+
+- SQLite 3.35+ (fine for a single small shop or for testing)
+
+### Queue worker and cron job
+
+Imports, catalog PDFs, notifications, integrations (QuickBooks, WooCommerce, Plaid) and fiscal reporting run in the background. You need the Laravel scheduler cron job and a queue worker (Supervisor, Laravel Horizon or your hosting panel's daemon tool). See [Setup CRON Job](/guide/settings#cron-job-and-queue-worker).
 
 ### Server Recommendation
 
