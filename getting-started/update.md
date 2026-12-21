@@ -9,6 +9,10 @@ outline: deep
 Version 4 can't be installed over version 3. Install version 4 fresh, then use **Settings → Import Data from SMA v3** to copy your products, customers, suppliers, sales, purchases and other records from the v3 database.
 :::
 
+::: info SaaS version?
+The SaaS version has its own steps. See [Updating](/saas-cloud-version/installation#updating).
+:::
+
 ## One click update (recommended)
 
 From version 4.0.0-rc.8, go to **Settings → System Update** and click **Check for Updates**. Install each new version from the list. The site goes into maintenance mode while an update installs, then runs its migrations and clears the caches.

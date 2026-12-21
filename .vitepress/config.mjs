@@ -116,7 +116,17 @@ export default defineConfig({
       },
       { text: "FAQs", link: "/faqs" },
       { text: "Future Plans", link: "/future-plans" },
-      { text: "SaaS/Cloud Version", link: "/saas-cloud-version" },
+      {
+        text: "SaaS/Cloud Version",
+        collapsed: true,
+        items: [
+          { text: "Overview", link: "/saas-cloud-version/" },
+          { text: "Installation", link: "/saas-cloud-version/installation" },
+          { text: "Platform Admin", link: "/saas-cloud-version/admin" },
+          { text: "Customer Workspaces", link: "/saas-cloud-version/workspaces" },
+          { text: "Developer Reference", link: "/saas-cloud-version/developer" },
+        ],
+      },
     ],
 
     socialLinks: [
