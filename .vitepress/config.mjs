@@ -81,6 +81,15 @@ export default defineConfig({
           { text: "WhatsApp Notifications", link: "/guide/whatsapp" },
           { text: "Fiscal Services (e-Invoicing)", link: "/guide/fiscal-services" },
           { text: "REST API & MCP", link: "/guide/api-mcp" },
+          {
+            text: "iOS & macOS App",
+            link: "/guide/apple-app/",
+            collapsed: true,
+            items: [
+              { text: "Point of Sale", link: "/guide/apple-app/point-of-sale" },
+              { text: "Admin", link: "/guide/apple-app/admin" },
+            ],
+          },
         ],
       },
       {
@@ -102,6 +111,17 @@ export default defineConfig({
           { text: "Frontend (Vue.js)", link: "/developer/frontend" },
           { text: "Adding Language", link: "/developer/language" },
           { text: "API Reference", link: "/developer/api" },
+          {
+            text: "iOS & macOS App",
+            link: "/developer/apple-app/",
+            collapsed: true,
+            items: [
+              { text: "Architecture", link: "/developer/apple-app/architecture" },
+              { text: "Rebranding", link: "/developer/apple-app/rebranding" },
+              { text: "Localization", link: "/developer/apple-app/localization" },
+              { text: "Deployment", link: "/developer/apple-app/deployment" },
+            ],
+          },
           {
             text: "Integrations",
             collapsed: true,

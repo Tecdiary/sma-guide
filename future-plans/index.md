@@ -10,7 +10,7 @@ This section describes modules and versions we started or would like to tackle i
 
 #### **_iOS and macOS Apps_** (in testing)
 
-iOS and macOS apps for POS and store management, built on the [REST API](/guide/api-mcp). They are being tested now and are coming soon.
+iOS and macOS apps for POS and store management, built on the [REST API](/guide/api-mcp). They are being tested now and are coming soon. See the [app guide](/guide/apple-app/).
 
 #### **_Android App_** (in development)
 
