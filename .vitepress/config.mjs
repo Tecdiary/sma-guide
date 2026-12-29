@@ -90,6 +90,15 @@ export default defineConfig({
               { text: "Admin", link: "/guide/apple-app/admin" },
             ],
           },
+          {
+            text: "Android App",
+            link: "/guide/android-app/",
+            collapsed: true,
+            items: [
+              { text: "Point of Sale", link: "/guide/android-app/point-of-sale" },
+              { text: "Admin", link: "/guide/android-app/admin" },
+            ],
+          },
         ],
       },
       {
@@ -120,6 +129,17 @@ export default defineConfig({
               { text: "Rebranding", link: "/developer/apple-app/rebranding" },
               { text: "Localization", link: "/developer/apple-app/localization" },
               { text: "Deployment", link: "/developer/apple-app/deployment" },
+            ],
+          },
+          {
+            text: "Android App",
+            link: "/developer/android-app/",
+            collapsed: true,
+            items: [
+              { text: "Architecture", link: "/developer/android-app/architecture" },
+              { text: "Rebranding", link: "/developer/android-app/rebranding" },
+              { text: "Localization", link: "/developer/android-app/localization" },
+              { text: "Deployment", link: "/developer/android-app/deployment" },
             ],
           },
           {
