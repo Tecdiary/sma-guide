@@ -7,6 +7,8 @@ outline: deep
 
 The admin area of the [Android app](/guide/android-app/) has the same pages as the SMA web admin. Changes you make in the app show on the web, and the other way round.
 
+![Dashboard on a tablet](/screenshots/android-app/dashboard-tablet.webp)
+
 ## Find your way around
 
 - **Menu**: on a wide tablet it stays beside the page. On phones and smaller tablets, tap the menu button.
@@ -14,6 +16,8 @@ The admin area of the [Android app](/guide/android-app/) has the same pages as t
 - **Create**: adds a new sale, purchase, quotation, product, expense, income, customer or supplier from any page.
 - **Search**: the search field searches the page you are on. On the dashboard it finds sales, purchases, payments, return orders, quotations and products.
 - **Bell**: shows alerts, such as low stock and unpaid sales, and your [notifications](/guide/notifications).
+
+![Dashboard on a phone](/screenshots/android-app/dashboard-phone.webp){.phone-shot}
 
 ## What you can do
 
@@ -33,12 +37,24 @@ The admin area of the [Android app](/guide/android-app/) has the same pages as t
 
 You only see the pages your role allows. Some pages also need a module or setting to be on in SMA, for example **Restaurant**, **Bookings**, **clock in/out** or an integration. Menus hidden in **Modules & Menus** are hidden in the app too.
 
+### Reports
+
+Reports have filters and totals. Daily and monthly sales are shown as a calendar.
+
+![Daily sales report on a tablet](/screenshots/android-app/report-tablet.webp)
+
+![Daily sales report on a phone](/screenshots/android-app/report-phone.webp){.phone-shot}
+
 ## Lists
 
 - **Tablets** show a table or a grid. Switch with the **Layout** button in the top bar. Your choice applies to every list. In a table, tap a column heading to sort, and tap it again to reverse the order.
 - **Phones** show cards.
 - The menu with three dots on a row or card has its actions.
 - Pull down to reload a list.
+
+![Products as a table on a tablet](/screenshots/android-app/products-tablet.webp)
+
+![Products as cards on a phone](/screenshots/android-app/products-phone.webp){.phone-shot}
 
 Use **Filter** to show deleted records with the others, or only those. Products, brands, categories, customers and suppliers can also be imported and exported, if your role allows it.
 

@@ -7,6 +7,9 @@ outline: deep
 
 The POS in the [Android app](/guide/android-app/) works like the [web POS](/guide/point-of-sale) and shares its settings, registers and orders. This page covers what is different.
 
+![Point of Sale on a phone](/screenshots/android-app/pos-phone-light.webp){.light-only .phone-shot}
+![Point of Sale on a phone](/screenshots/android-app/pos-phone-dark.webp){.dark-only .phone-shot}
+
 ## Open a register
 
 Choose a store, open **POS**, enter the cash in hand and tap **Open Register**. If your store has Stripe, iPOS or Dejavoo terminals, you can pick the one for this register here.
@@ -35,19 +38,27 @@ The menu with three dots has the rest:
 
 On phones, restaurants find **Register Details** in this menu too.
 
+![Tables of a restaurant on a tablet](/screenshots/android-app/tables-tablet.webp)
+
 ## Add products
 
 - Tap a product, or pick a category first.
 - Search by name or code.
 - Scan with a Bluetooth or USB barcode scanner that works as a keyboard, or tap the scan button to use the camera.
 
-Tap a line in the order to change its quantity, unit, price, discount or comment, as far as the user's role allows.
+Tap a line in the order to change its quantity, unit, price, discount or comment, as far as the user's role allows. On a phone, tap **Cart** at the bottom to see the order.
+
+![An order on a phone](/screenshots/android-app/order-phone.webp){.phone-shot}
 
 Removing items or deleting an order needs the delete orders permission. Without it, the app asks for the POS **Pin Code** when one is set.
 
 ## Take payment
 
 Tap **Payment**, choose the method and enter the amount. Use **Add Payment** to split a sale over several methods. The app shows the change to give back.
+
+![Payment on a tablet](/screenshots/android-app/payment-tablet.webp)
+
+![Payment on a phone](/screenshots/android-app/payment-phone.webp){.phone-shot}
 
 Cash, card, gift card and your own payment methods are always available. When they are set up in SMA, you can also use:
 
@@ -62,6 +73,10 @@ If the app loses contact with a card terminal, look at the terminal before you t
 :::
 
 If the app closes during a card payment, it checks that payment when you open the POS again and tells you what happened to it.
+
+After the sale, the receipt opens with the change. Print it, or tap **New Sale** to go on.
+
+![Receipt on a phone](/screenshots/android-app/receipt-phone.webp){.phone-shot}
 
 ## Receipt printers
 

@@ -7,6 +7,9 @@ outline: deep
 
 **Vendime** is the native SMA app for Android phones, tablets and tills. It has the point of sale and the admin area in one app, and works with the data on your SMA server through the [REST API](/guide/api-mcp).
 
+![Point of Sale on an Android tablet](/screenshots/android-app/pos-tablet-light.webp){.light-only}
+![Point of Sale on an Android tablet](/screenshots/android-app/pos-tablet-dark.webp){.dark-only}
+
 This section covers the parts that are specific to the app:
 
 - **Install and sign in** (this page)
