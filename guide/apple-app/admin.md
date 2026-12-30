@@ -7,6 +7,9 @@ outline: deep
 
 The admin area of the [iOS and macOS app](/guide/apple-app/) has the same pages as the SMA web admin. Changes you make in the app show on the web, and the other way round.
 
+![Dashboard on an iPad](/screenshots/apple-app/dashboard-ipad-light.webp){.light-only}
+![Dashboard on an iPad](/screenshots/apple-app/dashboard-ipad-dark.webp){.dark-only}
+
 ## Find your way around
 
 - **Mac and iPad**: use the sidebar.
@@ -14,6 +17,11 @@ The admin area of the [iOS and macOS app](/guide/apple-app/) has the same pages 
 - **Store**: pick the store in the toolbar. Pages that need a store ask you to choose one first.
 - **Search**: the search field searches the page you are on. On the dashboard it finds sales, purchases, payments, return orders and quotations.
 - **Bell**: shows your [notifications](/guide/notifications).
+
+On iPhone, the search field, the create button and the user menu are at the bottom of the screen:
+
+![Dashboard on an iPhone](/screenshots/apple-app/dashboard-iphone-light.webp){.light-only .phone-shot}
+![Dashboard on an iPhone](/screenshots/apple-app/dashboard-iphone-dark.webp){.dark-only .phone-shot}
 
 ## What you can do
 

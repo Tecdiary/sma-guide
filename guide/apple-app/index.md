@@ -11,6 +11,8 @@ outline: deep
 The app is being tested now and is coming soon. See [Future Plans](/future-plans/).
 :::
 
+![Point of Sale on a Mac](/screenshots/apple-app/pos-mac.webp)
+
 This section covers the parts that are specific to the app:
 
 - **Install and sign in** (this page)

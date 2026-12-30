@@ -7,6 +7,9 @@ outline: deep
 
 The POS in the [iOS and macOS app](/guide/apple-app/) works like the [web POS](/guide/point-of-sale) and shares its settings, registers and orders. This page covers what is different.
 
+![Point of Sale on an iPad](/screenshots/apple-app/pos-ipad-light.webp){.light-only}
+![Point of Sale on an iPad](/screenshots/apple-app/pos-ipad-dark.webp){.dark-only}
+
 ## Open a register
 
 Choose a store, open **POS**, enter the cash in hand and tap **Open Register**. If your store has Stripe readers, you can pick the reader for this register here.

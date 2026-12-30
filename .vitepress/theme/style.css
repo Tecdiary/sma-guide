@@ -63,6 +63,15 @@ img {
   @apply border-neutral-900;
 }
 
+/* Screenshots that come in a light and a dark version */
+.dark img.light-only,
+html:not(.dark) img.dark-only {
+  display: none;
+}
+img.phone-shot {
+  max-width: min(300px, 100%);
+}
+
 @media print {
   .VPNav,
   .VPLocalNav,
