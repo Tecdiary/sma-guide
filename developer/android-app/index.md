@@ -118,7 +118,7 @@ adb shell pm grant com.yourcompany.yourpos.debug android.permission.ACCESS_LOCAL
 | --- | --- |
 | All unit tests | `./gradlew test` |
 | Lint | `./gradlew :app:lintDebug` |
-| Everything, as the included GitHub workflow does | `./gradlew test :app:lintDebug :app:assembleDebug :app:assembleRelease --continue` |
+| Everything, before a release | `./gradlew test :app:lintDebug :app:assembleDebug :app:assembleRelease --continue` |
 | Storage, database and printing, on a connected device | `./gradlew :core:storage:connectedDebugAndroidTest :core:database:connectedDebugAndroidTest :core:printing:connectedDebugAndroidTest` |
 
 ## 7. What the server needs
