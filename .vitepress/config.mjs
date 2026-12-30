@@ -15,7 +15,7 @@ export default defineConfig({
     nav: [
       { text: "Home", link: "/" },
       { text: "SaaS/Cloud Version", link: "/saas-cloud-version/" },
-      // { text: "Live Demo", link: "https://sma.tec.sh" },
+      // { text: "Live Demo", link: "https://sma.tecdesk.top" },
       { text: "Support", link: "https://tecdiary.com/support" },
     ],
 
@@ -79,7 +79,10 @@ export default defineConfig({
           { text: "Payments", link: "/guide/payments" },
           { text: "Notifications", link: "/guide/notifications" },
           { text: "WhatsApp Notifications", link: "/guide/whatsapp" },
-          { text: "Fiscal Services (e-Invoicing)", link: "/guide/fiscal-services" },
+          {
+            text: "Fiscal Services (e-Invoicing)",
+            link: "/guide/fiscal-services",
+          },
           { text: "REST API & MCP", link: "/guide/api-mcp" },
           {
             text: "iOS & macOS App",
@@ -95,7 +98,10 @@ export default defineConfig({
             link: "/guide/android-app/",
             collapsed: true,
             items: [
-              { text: "Point of Sale", link: "/guide/android-app/point-of-sale" },
+              {
+                text: "Point of Sale",
+                link: "/guide/android-app/point-of-sale",
+              },
               { text: "Admin", link: "/guide/android-app/admin" },
             ],
           },
@@ -107,7 +113,10 @@ export default defineConfig({
         items: [
           { text: "QuickBooks Online", link: "/guide/integrations/quickbooks" },
           { text: "WooCommerce", link: "/guide/integrations/woocommerce" },
-          { text: "Shipping Carriers", link: "/guide/integrations/shipping-carriers" },
+          {
+            text: "Shipping Carriers",
+            link: "/guide/integrations/shipping-carriers",
+          },
           { text: "Plaid Banking", link: "/guide/integrations/plaid" },
         ],
       },
@@ -125,9 +134,15 @@ export default defineConfig({
             link: "/developer/apple-app/",
             collapsed: true,
             items: [
-              { text: "Architecture", link: "/developer/apple-app/architecture" },
+              {
+                text: "Architecture",
+                link: "/developer/apple-app/architecture",
+              },
               { text: "Rebranding", link: "/developer/apple-app/rebranding" },
-              { text: "Localization", link: "/developer/apple-app/localization" },
+              {
+                text: "Localization",
+                link: "/developer/apple-app/localization",
+              },
               { text: "Deployment", link: "/developer/apple-app/deployment" },
             ],
           },
@@ -136,9 +151,15 @@ export default defineConfig({
             link: "/developer/android-app/",
             collapsed: true,
             items: [
-              { text: "Architecture", link: "/developer/android-app/architecture" },
+              {
+                text: "Architecture",
+                link: "/developer/android-app/architecture",
+              },
               { text: "Rebranding", link: "/developer/android-app/rebranding" },
-              { text: "Localization", link: "/developer/android-app/localization" },
+              {
+                text: "Localization",
+                link: "/developer/android-app/localization",
+              },
               { text: "Deployment", link: "/developer/android-app/deployment" },
             ],
           },
@@ -146,9 +167,18 @@ export default defineConfig({
             text: "Integrations",
             collapsed: true,
             items: [
-              { text: "QuickBooks", link: "/developer/integrations/quickbooks" },
-              { text: "WooCommerce", link: "/developer/integrations/woocommerce" },
-              { text: "Shipping Carriers", link: "/developer/integrations/shipping-carriers" },
+              {
+                text: "QuickBooks",
+                link: "/developer/integrations/quickbooks",
+              },
+              {
+                text: "WooCommerce",
+                link: "/developer/integrations/woocommerce",
+              },
+              {
+                text: "Shipping Carriers",
+                link: "/developer/integrations/shipping-carriers",
+              },
               { text: "Plaid", link: "/developer/integrations/plaid" },
             ],
           },
@@ -163,8 +193,14 @@ export default defineConfig({
           { text: "Overview", link: "/saas-cloud-version/" },
           { text: "Installation", link: "/saas-cloud-version/installation" },
           { text: "Platform Admin", link: "/saas-cloud-version/admin" },
-          { text: "Customer Workspaces", link: "/saas-cloud-version/workspaces" },
-          { text: "Developer Reference", link: "/saas-cloud-version/developer" },
+          {
+            text: "Customer Workspaces",
+            link: "/saas-cloud-version/workspaces",
+          },
+          {
+            text: "Developer Reference",
+            link: "/saas-cloud-version/developer",
+          },
         ],
       },
     ],
@@ -175,7 +211,7 @@ export default defineConfig({
         icon: {
           svg: '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path fill="currentColor" d="M8.136 45.956c3.271.266 8.463.544 15.864.544s12.593-.278 15.864-.544c3.288-.267 5.825-2.804 6.092-6.092c.266-3.271.544-8.463.544-15.864c0-3.71-.07-6.864-.173-9.5H1.673A244 244 0 0 0 1.5 24c0 7.401.278 12.593.544 15.864c.267 3.288 2.804 5.825 6.092 6.092"/><path fill="currentColor" fill-rule="evenodd" d="M1.815 11.5q.11-1.933.229-3.364c.267-3.288 2.804-5.825 6.092-6.092C11.407 1.778 16.599 1.5 24 1.5s12.593.278 15.864.544c3.288.267 5.825 2.804 6.092 6.092q.118 1.43.229 3.364zM7.5 7A1.5 1.5 0 0 1 9 5.5h2a1.5 1.5 0 0 1 0 3H9A1.5 1.5 0 0 1 7.5 7M17 5.5a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 0 0-3z" clip-rule="evenodd"/></svg>',
         },
-        link: "https://sma.tec.sh",
+        link: "https://sma.tecdesk.top",
       },
       {
         icon: {
@@ -201,7 +237,10 @@ export default defineConfig({
 
     footer: {
       // message: 'Released under the MIT License.',
-      copyright: "Copyright © " + new Date().getFullYear() + ' <a href="https://tecdiary.com/">Tecdiary IT Solutions</a>',
+      copyright:
+        "Copyright © " +
+        new Date().getFullYear() +
+        ' <a href="https://tecdiary.com/">Tecdiary IT Solutions</a>',
     },
   },
   markdown: {
